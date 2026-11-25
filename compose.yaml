@@ -1,0 +1,13 @@
+services:
+  portfolio:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    ports:
+      - "${PORTFOLIO_LAN_IP:-127.0.0.1}:8088:80"
+    volumes:
+      - type: bind
+        source: "${PORTFOLIO_SITE_DIR:-./_site}"
+        target: /usr/share/nginx/html
+        read_only: true
+        bind:
+          create_host_path: false
