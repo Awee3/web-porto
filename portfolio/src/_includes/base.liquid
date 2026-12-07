@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title | escape }}{% if isCaseStudy %} | Case study{% endif %}{% if site.professionalName %} | {{ site.professionalName | escape }}{% endif %}</title>
+    <link rel="stylesheet" href="/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>{{ site.professionalName | default: "Portfolio" | escape }}<small>Software engineering</small></span>
+        </a>
+        <nav aria-label="Main navigation">
+          {% if isCaseStudy %}
+            <a href="/#projects">← All projects</a>
+          {% else %}
+            <a href="#projects">Projects</a>
+          {% endif %}
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell" tabindex="-1">
+      {{ content }}
+    </main>
+    <footer id="contact" class="contact shell" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact<span aria-hidden="true">.</span></h2>
+      <p>Email address pending.</p>
+    </footer>
+  </body>
+</html>

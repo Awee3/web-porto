@@ -1,0 +1,14 @@
+---
+layout: base.liquid
+---
+<article class="case-study">
+  <header class="case-intro">
+    <p class="eyebrow">Case study</p>
+    <h1>{{ title | escape }}</h1>
+    <p class="intro">{{ summary | escape }}</p>
+    {% render "technologies.liquid", technologies: technologies %}
+  </header>
+  <div class="case-content">
+    {{ content }}
+  </div>
+</article>

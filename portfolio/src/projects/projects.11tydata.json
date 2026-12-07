@@ -1,0 +1,5 @@
+{
+  "tags": ["projects"],
+  "layout": "case-study.liquid",
+  "isCaseStudy": true
+}

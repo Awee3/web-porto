@@ -1,0 +1,36 @@
+---
+layout: base.liquid
+title: Software Engineering Portfolio
+---
+<section class="hero" aria-labelledby="intro-heading">
+  <div>
+    <p class="eyebrow">Entry-level software engineer</p>
+    <h1 id="intro-heading">Thoughtful software,<br><em>grounded in detail.</em></h1>
+    <p class="intro">{% if site.professionalName %}I’m {{ site.professionalName | escape }}, a{% else %}I’m a{% endif %} recent graduate interested in software engineering, AI, and machine learning.</p>
+    {% unless site.professionalName %}<p class="pending">Professional name pending.</p>{% endunless %}
+    <div class="intro-actions">
+      <a class="button" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
+      <span class="pending">Public CV pending.</span>
+    </div>
+  </div>
+  <p class="portrait">Portrait pending.</p>
+</section>
+
+<section id="projects" class="projects" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Projects<span aria-hidden="true">.</span></h2>
+  {% for project in collections.projects %}
+    <article class="project-card">
+      <a href="{{ project.url }}" aria-label="{{ project.data.title | escape }} case study">
+        {% if project.data.image %}
+          <img src="{{ project.data.image.src | escape }}" alt="{{ project.data.image.alt | escape }}" width="{{ project.data.image.width }}" height="{{ project.data.image.height }}">
+        {% endif %}
+        <div class="card-copy">
+          <h3>{{ project.data.title | escape }}</h3>
+          <p>{{ project.data.summary | escape }}</p>
+          {% render "technologies.liquid", technologies: project.data.technologies %}
+          <span class="card-action">Explore case study <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    </article>
+  {% endfor %}
+</section>
