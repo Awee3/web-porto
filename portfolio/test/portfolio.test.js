@@ -14,8 +14,50 @@ function buildSite(t, cwd = portfolio) {
   const output = mkdtempSync(join(tmpdir(), "portfolio-site-"));
   t.after(() => rmSync(output, { recursive: true, force: true }));
   execFileSync(process.execPath, [eleventy, `--output=${output}`], { cwd });
-  return (route) => readFileSync(join(output, `.${route}index.html`), "utf8");
+  const pageAt = (route) => readFileSync(join(output, `.${route}index.html`), "utf8");
+  pageAt.asset = (route) => readFileSync(join(output, `.${route}`));
+  return pageAt;
 }
+
+test("the English homepage introduces the owner and serves their portrait", (t) => {
+  const pageAt = buildSite(t);
+  const home = pageAt("/");
+
+  assert.match(home, /<html lang="en">/);
+  assert.match(home, /<title>Software Engineering Portfolio \| Ahmad Wildan Syahputra<\/title>/);
+  assert.match(home, /Entry-level software engineer/);
+  assert.match(home, /Ahmad Wildan Syahputra[\s\S]*?recent graduate/);
+  const portrait = home.match(/<img\b[^>]*src="([^"]+)"[^>]*alt="Portrait of Ahmad Wildan Syahputra"/);
+  assert.ok(portrait, "The portrait has a descriptive text alternative");
+  assert.ok(pageAt.asset(portrait[1]).length > 0, "The portrait is available in the generated site");
+});
+
+test("visitors can read and email the owner in the homepage footer and at the end of every case study", (t) => {
+  const pageAt = buildSite(t);
+  const home = pageAt("/");
+  const routes = [...home.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*aria-label="[^"]+ case study"[^>]*>/g)];
+  assert.ok(routes.length > 0);
+  for (const route of ["/", ...routes.map((link) => link[1])]) {
+    const footer = pageAt(route).match(/<footer\b[^>]*id="contact"[^>]*>[\s\S]*?<\/footer>\s*<\/body>/)?.[0];
+    assert.ok(footer, `Contact should end ${route}`);
+    assert.ok(footer.includes('<a href="mailto:syahputrawildan319@gmail.com">syahputrawildan319@gmail.com</a>'), `Missing visible email link on ${route}`);
+  }
+});
+
+test("homepage navigation reaches the Projects, Skills, and Contact headings", (t) => {
+  const home = buildSite(t)("/");
+  const navigation = home.match(/<nav\b[^>]*aria-label="Main navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(navigation);
+  const links = [...navigation.matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)];
+  assert.deepEqual(links.map((link) => link[2]), ["Projects", "Skills", "Contact"]);
+
+  for (const [index, heading] of ["Projects", "Tech Stack", "Contact"].entries()) {
+    const target = links[index][1];
+    const region = home.match(new RegExp(`<(?<tag>section|footer) id="${target}"[^>]*>([\\s\\S]*?)</\\k<tag>>`));
+    assert.ok(region, `Missing destination for ${heading}`);
+    assert.ok(region[0].includes(`>${heading}<`), `Missing ${heading} heading at #${target}`);
+  }
+});
 
 test("a visitor can open the RegulaRAG case study from the homepage and by its shareable URL", (t) => {
   const pageAt = buildSite(t);
@@ -82,7 +124,9 @@ test("the project collection offers named navigation controls and keeps the case
 test("the homepage serves compact previews and each case study serves its larger evidence image", (t) => {
   const pageAt = buildSite(t);
   const home = pageAt("/");
-  const previews = [...home.matchAll(/<img src="([^"]+)"[^>]+width="(\d+)"/g)];
+  const projects = home.match(/<section id="projects"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(projects, "The homepage has a Projects section");
+  const previews = [...projects.matchAll(/<img src="([^"]+)"[^>]+width="(\d+)"/g)];
   assert.deepEqual(previews.map((image) => image[1]), [
     "/assets/regularag-preview.webp",
     "/assets/webcam-poker-preview.webp",

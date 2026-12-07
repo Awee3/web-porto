@@ -108,9 +108,7 @@ img {
   color: var(--muted);
 }
 
-.pending { margin-top: 0.6rem; color: var(--muted); font-size: 0.82rem; }
 .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem 1.15rem; margin-top: 1.2rem; }
-.intro-actions .pending { margin: 0; }
 
 .button {
   display: inline-flex;
@@ -126,22 +124,37 @@ img {
 .button:hover { background: var(--accent); }
 
 .portrait {
-  display: grid;
-  place-items: center;
-  min-height: 7rem;
-  aspect-ratio: 3 / 4;
-  background: #e2dfd3;
-  border: 1px solid var(--line);
-  padding: 0.4rem;
-  color: var(--muted);
-  text-align: center;
-  font-size: 0.8rem;
+  aspect-ratio: 480 / 663;
+  object-fit: cover;
+  object-position: center top;
+  mask-image: linear-gradient(#000 96%, transparent);
 }
 
-.projects {
+.projects, .skills {
   border-top: 1px solid var(--ink);
   padding-block: clamp(1.6rem, 3vw, 2.5rem) clamp(2.5rem, 6vw, 5rem);
 }
+
+.skill-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.skill-links a:hover { text-decoration: underline; }
+.skill-links img { width: 1.5rem; height: 1.5rem; }
 
 .project-track {
   display: flex;
@@ -230,3 +243,5 @@ img {
 
 .contact h2 span { color: #e2977b; }
 .contact p { margin-top: 0.5rem; }
+.contact a { overflow-wrap: anywhere; }
+.contact a:focus-visible { outline-color: #e2977b; }

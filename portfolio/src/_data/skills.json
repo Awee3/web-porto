@@ -1,0 +1,8 @@
+[
+  { "name": "Python", "project": "/projects/regularag/" },
+  { "name": "TensorFlow", "project": "/projects/webcam-poker/" },
+  { "name": "Ollama", "project": "/projects/regularag/" },
+  { "name": "FastAPI", "project": "/projects/credit-card-fraud-detection/" },
+  { "name": "Docker", "project": "/projects/credit-card-fraud-detection/" },
+  { "name": "n8n", "project": "/projects/credit-card-fraud-detection/" }
+]

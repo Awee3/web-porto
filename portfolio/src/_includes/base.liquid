@@ -19,6 +19,7 @@
             <a href="/#projects">← All projects</a>
           {% else %}
             <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
           {% endif %}
           <a href="#contact">Contact</a>
         </nav>
@@ -27,9 +28,12 @@
     <main id="main" class="shell" tabindex="-1">
       {{ content }}
     </main>
-    <footer id="contact" class="contact shell" aria-labelledby="contact-heading">
+    <footer id="contact" class="contact shell" aria-labelledby="contact-heading" tabindex="-1">
       <h2 id="contact-heading">Contact<span aria-hidden="true">.</span></h2>
-      <p>Email address pending.</p>
+      {% if site.email %}
+        <p>Interested in discussing a project or an opportunity?</p>
+        <p><a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a></p>
+      {% endif %}
     </footer>
   </body>
 </html>

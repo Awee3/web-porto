@@ -6,17 +6,15 @@ title: Software Engineering Portfolio
   <div>
     <p class="eyebrow">Entry-level software engineer</p>
     <h1 id="intro-heading">Thoughtful software,<br><em>grounded in detail.</em></h1>
-    <p class="intro">{% if site.professionalName %}I’m {{ site.professionalName | escape }}, a{% else %}I’m a{% endif %} recent graduate interested in software engineering, AI, and machine learning.</p>
-    {% unless site.professionalName %}<p class="pending">Professional name pending.</p>{% endunless %}
+    <p class="intro">{% if site.professionalName %}I’m <strong>{{ site.professionalName | escape }}</strong>, a{% else %}I’m a{% endif %} recent graduate interested in software engineering, AI, and machine learning. I like building useful things and understanding how they work.</p>
     <div class="intro-actions">
       <a class="button" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
-      <span class="pending">Public CV pending.</span>
     </div>
   </div>
-  <p class="portrait">Portrait pending.</p>
+  <img class="portrait" src="/assets/portrait.webp" alt="Portrait of {{ site.professionalName | escape }}" width="480" height="853">
 </section>
 
-<section id="projects" class="projects" aria-labelledby="projects-heading">
+<section id="projects" class="projects" aria-labelledby="projects-heading" tabindex="-1">
   <h2 id="projects-heading">Projects<span aria-hidden="true">.</span></h2>
   {% assign projects = collections.projects | sort: "data.order" %}
   <div id="project-track" class="project-track">
@@ -43,4 +41,21 @@ title: Software Engineering Portfolio
     </div>
     <script type="module" src="/assets/project-carousel.js"></script>
   {% endif %}
+</section>
+
+<section id="skills" class="skills" aria-labelledby="skills-heading" tabindex="-1">
+  <h2 id="skills-heading">Tech Stack<span aria-hidden="true">.</span></h2>
+  <ul class="skill-links" role="list">
+    {% for skill in skills %}
+      {% assign evidence = projects | where: "url", skill.project | first %}
+      {% if evidence %}
+        <li>
+          <a href="{{ evidence.url }}" aria-label="{{ skill.name | escape }} in {{ evidence.data.title | escape }}">
+            <img src="/assets/tech/{{ skill.name | downcase | escape }}.svg" alt="" width="24" height="24" loading="lazy">
+            {{ skill.name | escape }}
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
 </section>
