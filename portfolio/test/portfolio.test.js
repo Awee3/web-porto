@@ -40,6 +40,63 @@ test("a reviewer who opens the case study directly can read the engineering evid
   assert.doesNotMatch(study, /noindex|<script\b/i);
 });
 
+test("a visitor can open Webcam Poker from its card and read its engineering evidence", (t) => {
+  const pageAt = buildSite(t);
+  const href = pageAt("/").match(/<a\b[^>]*href="([^"]+)"[^>]*aria-label="Webcam Poker case study"[^>]*>/)?.[1];
+
+  assert.equal(href, "/projects/webcam-poker/");
+  const study = pageAt(href);
+  assert.match(study, /<h1>Webcam Poker<\/h1>/);
+  for (const heading of ["Problem and audience", "What I built", "Engineering decision", "Verification"]) {
+    assert.ok(study.includes(`<h2>${heading}</h2>`), `Missing section: ${heading}`);
+  }
+  assert.match(study, /href="https:\/\/github\.com\/Awee3\/video-image-processing"/);
+});
+
+test("the collection opens the fraud detection case study directly and shows recorded evidence", (t) => {
+  const pageAt = buildSite(t);
+  const cards = [...pageAt("/").matchAll(/<a\b[^>]*href="([^"]+)"[^>]*aria-label="[^"]+ case study"[^>]*>/g)];
+  assert.deepEqual(cards.map((card) => card[1]), [
+    "/projects/regularag/",
+    "/projects/webcam-poker/",
+    "/projects/credit-card-fraud-detection/",
+  ]);
+
+  const study = pageAt(cards[2][1]);
+  assert.match(study, /<h1>Credit Card Fraud Detection MLOps<\/h1>/);
+  for (const heading of ["Problem and audience", "What I built", "Engineering decision", "Verification"]) {
+    assert.ok(study.includes(`<h2>${heading}</h2>`), `Missing section: ${heading}`);
+  }
+  assert.match(study, /960 prediction requests/);
+  assert.match(study, /href="https:\/\/github\.com\/Awee3\/fraud_deploy"/);
+});
+
+test("the project collection offers named navigation controls and keeps the case-study links in the HTML", (t) => {
+  const home = buildSite(t)("/");
+  for (const name of ["Previous project", "Next project"]) {
+    assert.match(home, new RegExp(`<button\\b[^>]*aria-label="${name}"`));
+  }
+  assert.equal([...home.matchAll(/<a\b[^>]*aria-label="[^"]+ case study"/g)].length, 3);
+});
+
+test("the homepage serves compact previews and each case study serves its larger evidence image", (t) => {
+  const pageAt = buildSite(t);
+  const home = pageAt("/");
+  const previews = [...home.matchAll(/<img src="([^"]+)"[^>]+width="(\d+)"/g)];
+  assert.deepEqual(previews.map((image) => image[1]), [
+    "/assets/regularag-preview.webp",
+    "/assets/webcam-poker-preview.webp",
+    "/assets/fraud-reload-preview.webp",
+  ]);
+  assert.ok(previews.every((image) => Number(image[2]) <= 512));
+
+  for (const route of [caseStudy, "/projects/webcam-poker/", "/projects/credit-card-fraud-detection/"]) {
+    const evidence = pageAt(route).match(/<figure>\s*<img src="([^"]+)"[^>]+width="(\d+)"/);
+    assert.ok(evidence, `Missing evidence image on ${route}`);
+    assert.ok(Number(evidence[2]) > 512 && !home.includes(evidence[1]));
+  }
+});
+
 test("editing the Markdown updates both pages at the same case-study URL", (t) => {
   const copy = mkdtempSync(join(portfolio, ".test-source-"));
   t.after(() => rmSync(copy, { recursive: true, force: true }));
@@ -55,10 +112,11 @@ test("editing the Markdown updates both pages at the same case-study URL", (t) =
 
   const pageAt = buildSite(t, copy);
   const home = pageAt("/");
+  const card = home.match(/<a\b[^>]*aria-label="RegulaRAG Research Tool case study"[^>]*>[\s\S]*?<\/a>/)?.[0];
   const study = pageAt(caseStudy);
-  assert.match(home, /<h3>RegulaRAG Research Tool<\/h3>/);
+  assert.match(card, /<h3>RegulaRAG Research Tool<\/h3>/);
   assert.match(study, /<h1>RegulaRAG Research Tool<\/h1>/);
   assert.match(home, /<title>Software Engineering Portfolio \| Example Author<\/title>/);
   assert.match(study, /<title>RegulaRAG Research Tool \| Case study \| Example Author<\/title>/);
-  assert.ok(!home.includes("<img") && !study.includes("<img"), "Neither page should render a missing project image");
+  assert.ok(!card.includes("<img") && !study.includes("<img"), "Neither page should render a missing project image");
 });

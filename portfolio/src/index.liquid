@@ -18,19 +18,29 @@ title: Software Engineering Portfolio
 
 <section id="projects" class="projects" aria-labelledby="projects-heading">
   <h2 id="projects-heading">Projects<span aria-hidden="true">.</span></h2>
-  {% for project in collections.projects %}
-    <article class="project-card">
-      <a href="{{ project.url }}" aria-label="{{ project.data.title | escape }} case study">
-        {% if project.data.image %}
-          <img src="{{ project.data.image.src | escape }}" alt="{{ project.data.image.alt | escape }}" width="{{ project.data.image.width }}" height="{{ project.data.image.height }}">
-        {% endif %}
-        <div class="card-copy">
-          <h3>{{ project.data.title | escape }}</h3>
-          <p>{{ project.data.summary | escape }}</p>
-          {% render "technologies.liquid", technologies: project.data.technologies %}
-          <span class="card-action">Explore case study <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-    </article>
-  {% endfor %}
+  {% assign projects = collections.projects | sort: "data.order" %}
+  <div id="project-track" class="project-track">
+    {% for project in projects %}
+      <article class="project-card">
+        <a href="{{ project.url }}" aria-label="{{ project.data.title | escape }} case study">
+          {% if project.data.image %}
+            <img src="{{ project.data.image.src | escape }}" alt="{{ project.data.image.alt | escape }}" width="{{ project.data.image.width }}" height="{{ project.data.image.height }}" loading="lazy">
+          {% endif %}
+          <div class="card-copy">
+            <h3>{{ project.data.title | escape }}</h3>
+            <p>{{ project.data.summary | escape }}</p>
+            {% render "technologies.liquid", technologies: project.data.technologies %}
+            <span class="card-action">Explore case study <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+  {% if projects.size > 1 %}
+    <div class="carousel-controls" hidden>
+      <button type="button" aria-label="Previous project" aria-controls="project-track" data-step="-1"><span aria-hidden="true">←</span></button>
+      <button type="button" aria-label="Next project" aria-controls="project-track" data-step="1"><span aria-hidden="true">→</span></button>
+    </div>
+    <script type="module" src="/assets/project-carousel.js"></script>
+  {% endif %}
 </section>

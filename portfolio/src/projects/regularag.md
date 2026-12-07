@@ -2,11 +2,12 @@
 title: RegulaRAG Indonesia
 summary: A local research tool for finding answers in Indonesian personal data protection documents and tracing them to official sources.
 technologies: [Python, Streamlit, Qdrant, Ollama]
+order: 1
 image:
-  src: /assets/regularag.jpg
+  src: /assets/regularag-preview.webp
   alt: RegulaRAG citation panel for Article 46, PDF page 19, with a button to open the official source.
-  width: 792
-  height: 410
+  width: 512
+  height: 265
 ---
 
 ## Problem and audience
@@ -23,7 +24,7 @@ I restricted the model to selecting IDs from eligible source excerpts. The backe
 
 {% if image %}
 <figure>
-  <img src="{{ image.src | escape }}" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}">
+  <img src="/assets/regularag.jpg" alt="{{ image.alt | escape }}" width="792" height="410" loading="lazy">
   <figcaption>The archived Indonesian interface shows the citation for Article 46 on PDF page 19 and the button to open the official source. The capture predates a <a href="https://github.com/Awee3/regulaRAG/blob/main/docs/quality_acceptance.md#koreksi-kutipan-dan-seleksi-bukti">correction to the extracted wording</a>.</figcaption>
 </figure>
 {% endif %}
@@ -32,4 +33,4 @@ I restricted the model to selecting IDs from eligible source excerpts. The backe
 
 In a recorded hybrid smoke test, a question about breach notification returned Article 46 on PDF page 19. I also compared retrieval rankings before and after moving the vector index to Qdrant Local. The same top ten results appeared in the same order for 50 questions across five retrieval configurations. The comparison measured ranking consistency on that sample. Human review of answer quality is still pending.
 
-[Read the technical report and evaluation](https://github.com/Awee3/regulaRAG/blob/main/docs/portfolio/report.md) · [View the source code](https://github.com/Awee3/regulaRAG)
+[Read the technical report and evaluation](https://github.com/Awee3/regulaRAG/blob/main/docs/portfolio/report.md) · [Watch the recorded demo](https://github.com/Awee3/regulaRAG/blob/main/docs/portfolio/video/regularag-linkedin.mp4) · [View the source code](https://github.com/Awee3/regulaRAG)

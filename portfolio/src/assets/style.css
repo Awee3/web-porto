@@ -143,18 +143,62 @@ img {
   padding-block: clamp(1.6rem, 3vw, 2.5rem) clamp(2.5rem, 6vw, 5rem);
 }
 
-.project-card {
-  max-width: 25rem;
+.project-track {
+  display: flex;
+  gap: 1rem;
   margin-top: 1.2rem;
+  padding-bottom: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.project-card {
+  flex: 0 0 calc((100% - 2rem) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
   border: 1px solid var(--line);
   background: #f9f7f0;
 }
 
-.project-card > a { display: block; text-decoration: none; }
+.project-card > a { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
+.project-card > a:focus-visible { outline-offset: -4px; }
 .project-card > a:hover h3 { color: var(--accent); }
-.project-card img { aspect-ratio: 2.45; object-fit: cover; object-position: top; }
-.card-copy { padding: clamp(1rem, 3vw, 1.4rem); }
+.project-card img { aspect-ratio: 1.75; background: #e5e4da; object-fit: contain; }
+.card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(1rem, 3vw, 1.4rem);
+}
 .card-copy p { margin-top: 0.65rem; color: var(--muted); }
+
+.carousel-controls:not([hidden]) {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.carousel-controls button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: 1.1rem Arial, sans-serif;
+  cursor: pointer;
+}
+
+.carousel-controls button:hover { background: var(--ink); color: var(--paper); }
+
+@media (max-width: 64rem) {
+  .project-card { flex-basis: calc((100% - 1rem) / 2); }
+}
+
+@media (max-width: 42rem) {
+  .project-card { flex-basis: 82%; }
+}
 
 .technologies {
   display: flex;
@@ -166,7 +210,7 @@ img {
 }
 
 .technologies li { padding: 0.15rem 0.5rem; border: 1px solid var(--line); font-size: 0.76rem; }
-.card-action { font-size: 0.85rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+.card-action { margin-top: auto; font-size: 0.85rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
 
 .case-study { max-width: 52rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
 .case-intro { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
